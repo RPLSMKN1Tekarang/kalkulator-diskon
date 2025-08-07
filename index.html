@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        /* Styling untuk body utama halaman */
+        body { 
+            font-family: Arial; 
+            background: #f0f0f0; /* Warna latar belakang abu-abu terang */
+            padding: 20px; /* Memberikan ruang di sekitar konten */
+        }
+        
+        /* Container utama kalkulator */
+        .calc { 
+            background: #999; /* Warna latar belakang abu-abu */
+            padding: 10px; /* Ruang dalam container */
+            width: 250px; /* Lebar tetap kalkulator */
+            margin: 0 auto; /* Memusatkan kalkulator di halaman */
+            border-radius: 5px; /* Sudut melengkung */
+        }
+        
+        /* Area tampilan/layar kalkulator */
+        .display { 
+            background: #555; /* Warna latar belakang gelap untuk kontras */
+            padding: 10px; /* Ruang dalam area display */
+            margin-bottom: 10px; /* Jarak dengan tombol-tombol */
+            border-radius: 3px; /* Sudut sedikit melengkung */
+        }
+        
+        /* Input field untuk menampilkan angka dan hasil */
+        #screen { 
+            width: 180px; /* Lebar input field */
+            font-size: 16px; /* Ukuran font yang mudah dibaca */
+            padding: 5px; /* Ruang dalam input */
+            border: none; /* Menghilangkan border default */
+            text-align: right; /* Teks rata kanan seperti kalkulator asli */
+        }
+        
+        /* Judul kalkulator */
+        .title { 
+            color: white; /* Warna teks putih agar kontras dengan background */
+            font-style: italic; /* Gaya teks miring */
+            font-size: 12px; /* Ukuran font kecil */
+            margin-top: 5px; /* Jarak dari input field */
+        }
+        
+        /* Styling dasar untuk semua tombol */
+        button { 
+            width: 50px; /* Lebar tombol */
+            height: 40px; /* Tinggi tombol */
+            margin: 2px; /* Jarak antar tombol */
+            font-weight: bold; /* Teks tebal */
+            cursor: pointer; /* Cursor berubah saat hover */
+            border: 1px solid #333; /* Border tipis berwarna gelap */
+            border-radius: 3px; /* Sudut sedikit melengkung */
+        }
+        
+        /* Efek hover untuk semua tombol */
+        button:hover { 
+            background: #ddd; /* Warna berubah saat cursor di atas tombol */
+        }
+        
+        /* Styling khusus untuk tombol operator (+, -, ×, ÷, =) */
+        .op { 
+            background: #ff9500; /* Warna orange */
+            color: white; /* Teks putih */
+        }
+        
+        /* Styling khusus untuk tombol clear (C) */
+        .clear { 
+            background: #ff3333; /* Warna merah */
+            color: white; /* Teks putih */
+        }
+    </style>
+</head>
+<body>
+    <!-- Container utama kalkulator -->
+    <div class="calc">
+        <!-- Area display/layar kalkulator -->
+        <div class="display">
+            <!-- Input field untuk menampilkan angka dan hasil perhitungan -->
+            <!-- readonly mencegah user mengetik langsung di layar -->
+            <input type="text" id="screen" readonly>
+            <!-- Judul/label kalkulator -->
+            <div class="title">KALKULATOR XII RPL</div>
+        </div>
+        
+        <!-- Baris pertama tombol: 7, 8, 9, + -->
+        <button onclick="input('7')">7</button>
+        <button onclick="input('8')">8</button>
+        <button onclick="input('9')">9</button>
+        <button onclick="input('+')" class="op">+</button><br>
+        
+        <!-- Baris kedua tombol: 4, 5, 6, - -->
+        <button onclick="input('4')">4</button>
+        <button onclick="input('5')">5</button>
+        <button onclick="input('6')">6</button>
+        <button onclick="input('-')" class="op">-</button><br>
+        
+        <!-- Baris ketiga tombol: 1, 2, 3, × -->
+        <button onclick="input('1')">1</button>
+        <button onclick="input('2')">2</button>
+        <button onclick="input('3')">3</button>
+        <button onclick="input('*')" class="op">×</button><br>
+        
+        <!-- Baris keempat tombol: C, 0, =, ÷ -->
+        <button onclick="clearAll()" class="clear">C</button>
+        <button onclick="input('0')">0</button>
+        <button onclick="calc()" class="op">=</button>
+        <button onclick="input('/')" class="op">÷</button>
+    </div>
+
+    <script>
+        // Mengambil referensi elemen input dengan id 'screen'
+        const s = document.getElementById('screen');
+        
+        // Fungsi untuk menambahkan input (angka/operator) ke layar
+        // Parameter v = value yang akan ditambahkan
+        function input(v) { 
+            s.value += v; // Menambahkan nilai ke akhir string yang ada
+        }
+        
+        // Fungsi untuk menghapus semua isi layar
+        function clearAll() { 
+            s.value = ''; // Mengosongkan nilai input
+        }
+        
+        // Fungsi untuk melakukan perhitungan
+        function calc() { 
+            try { 
+                // Mengganti simbol × dan ÷ dengan * dan / untuk eval()
+                // eval() menjalankan string sebagai kode JavaScript
+                s.value = eval(s.value.replace(/×/g, '*').replace(/÷/g, '/')); 
+            } catch { 
+                // Jika terjadi error (misal: pembagian 0, syntax salah)
+                s.value = 'Error'; 
+            }
+        }
+    </script>
+</body>
+</html>
